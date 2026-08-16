@@ -36,6 +36,13 @@ class Settings(BaseSettings):
     llm_provider: str = "echo"
     llm_api_key: str | None = None
     llm_model: str = "gpt-4o-mini"
+    # Toute API « chat completions » convient : OpenAI, Mistral, Groq, ou un
+    # modele auto-heberge derriere vLLM. Changer de fournisseur devient une
+    # variable d'environnement.
+    llm_base_url: str = "https://api.openai.com/v1"
+    # Basse par defaut : on explique un programme scolaire, la justesse prime
+    # sur la variete.
+    llm_temperature: float = 0.3
 
     # --- Limites ------------------------------------------------------------
     # Garde-fou de saisie, pas un quota : les quotas appartiennent a

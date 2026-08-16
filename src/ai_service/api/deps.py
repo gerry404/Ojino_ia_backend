@@ -3,7 +3,8 @@
 import secrets
 from typing import Annotated
 
-from fastapi import Depends, Header
+import httpx
+from fastapi import Depends, Header, Request
 
 from ai_service.config import Settings, get_settings
 from ai_service.errors import invalid_internal_token
@@ -35,14 +36,27 @@ async def require_internal_token(
         raise invalid_internal_token()
 
 
-def get_provider(settings: SettingsDep) -> LLMProvider:
+def get_http_client(request: Request) -> httpx.AsyncClient:
+    """Le client HTTP partage, ouvert par le cycle de vie.
+
+    En creer un par requete ouvrirait une connexion TCP a chaque fois, alors
+    qu'un client partage reutilise son pool.
+    """
+    client: httpx.AsyncClient = request.app.state.http
+    return client
+
+
+HttpDep = Annotated[httpx.AsyncClient, Depends(get_http_client)]
+
+
+def get_provider(settings: SettingsDep, client: HttpDep) -> LLMProvider:
     """Le fournisseur actif.
 
     Passe par l'injection de dependances plutot que par une variable globale :
     c'est ce qui permet de le remplacer en test avec
     `app.dependency_overrides`.
     """
-    return build_provider(settings)
+    return build_provider(settings, client)
 
 
 ProviderDep = Annotated[LLMProvider, Depends(get_provider)]

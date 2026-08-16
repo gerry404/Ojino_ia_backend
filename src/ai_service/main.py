@@ -52,7 +52,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
 
 app = FastAPI(
-    title="Ojino — service d'inference",
+    title="Ojino - service d'inference",
     description=(
         "Appele uniquement par assistant-service. "
         "Ne porte aucune regle metier : ni quota, ni conversation."

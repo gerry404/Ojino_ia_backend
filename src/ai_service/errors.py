@@ -34,6 +34,19 @@ def unknown_provider(name: str) -> ApiError:
     return ApiError(500, "unknown_provider", f"Fournisseur inconnu : {name}")
 
 
+def missing_api_key(provider: str) -> ApiError:
+    """Le fournisseur demande une cle qui n'est pas configuree.
+
+    Leve au demarrage plutot qu'a la premiere question : le probleme se voit
+    tout de suite, au lieu de n'apparaitre qu'au premier eleve.
+    """
+    return ApiError(
+        500,
+        "missing_api_key",
+        f"Le fournisseur '{provider}' demande LLM_API_KEY.",
+    )
+
+
 def engine_failed(retryable: bool) -> ApiError:
     """Echec d'inference.
 
