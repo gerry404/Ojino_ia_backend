@@ -29,6 +29,21 @@ class Retriever:
         self._embedder = embedder
         self._store = store
 
+    @property
+    def embedder(self) -> Embedder:
+        """L'embedder utilise, expose pour l'indexation.
+
+        Indexer avec un autre embedder que celui de la recherche produirait des
+        vecteurs incomparables : la recherche continuerait de fonctionner et
+        rendrait n'importe quoi. Les partager est donc une contrainte, pas une
+        commodite.
+        """
+        return self._embedder
+
+    @property
+    def store(self) -> VectorStore:
+        return self._store
+
     async def retrieve(
         self,
         question: str,
