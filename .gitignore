@@ -1,0 +1,28 @@
+# Secrets locaux : jamais commites.
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Outils
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Donnees locales : index vectoriel, fichiers de travail
+data/
+*.sqlite3
+
+# IDE
+.idea/
+.vscode/
+
+# Systeme
+.DS_Store
+Thumbs.db
