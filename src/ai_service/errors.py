@@ -1,0 +1,56 @@
+"""Erreurs metier, au meme format que les services Spring."""
+
+from fastapi import Request
+from fastapi.responses import JSONResponse
+
+
+class ApiError(Exception):
+    """Erreur portant un code stable.
+
+    Le `code` est destine aux appelants : ils le testent, ils ne lisent jamais
+    le message. Meme contrat que `ApiException` cote Java.
+    """
+
+    def __init__(self, status: int, code: str, message: str) -> None:
+        super().__init__(message)
+        self.status = status
+        self.code = code
+        self.message = message
+
+
+def invalid_internal_token() -> ApiError:
+    return ApiError(401, "invalid_internal_token", "Jeton interne invalide.")
+
+
+def question_too_long(length: int, maximum: int) -> ApiError:
+    return ApiError(
+        413,
+        "question_too_long",
+        f"Question de {length} caracteres, maximum {maximum}.",
+    )
+
+
+def unknown_provider(name: str) -> ApiError:
+    return ApiError(500, "unknown_provider", f"Fournisseur inconnu : {name}")
+
+
+def engine_failed(retryable: bool) -> ApiError:
+    """Echec d'inference.
+
+    Le detail technique reste dans les journaux : le renvoyer documenterait le
+    serveur pour un attaquant, et l'appelant n'en ferait rien.
+    """
+    return ApiError(
+        503 if retryable else 502,
+        "engine_failed",
+        "Le modele n'a pas pu repondre.",
+    )
+
+
+async def handle_api_error(request: Request, exc: Exception) -> JSONResponse:
+    """Traduit une ApiError en reponse HTTP."""
+    assert isinstance(exc, ApiError)
+    return JSONResponse(
+        status_code=exc.status,
+        content={"code": exc.code, "detail": exc.message},
+    )

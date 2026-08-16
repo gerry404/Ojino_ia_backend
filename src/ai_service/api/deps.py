@@ -1,0 +1,49 @@
+"""Dependances partagees par les routeurs."""
+
+import secrets
+from typing import Annotated
+
+from fastapi import Depends, Header
+
+from ai_service.config import Settings, get_settings
+from ai_service.errors import invalid_internal_token
+from ai_service.providers.base import LLMProvider
+from ai_service.providers.factory import build_provider
+
+SettingsDep = Annotated[Settings, Depends(get_settings)]
+
+
+async def require_internal_token(
+    settings: SettingsDep,
+    x_internal_token: Annotated[str | None, Header()] = None,
+) -> None:
+    """Protege les routes internes.
+
+    Ce service n'est jamais expose publiquement : seul `assistant-service`
+    l'appelle, et il n'a pas de jeton d'utilisateur a transmettre dans ce sens.
+
+    La comparaison est a temps constant. Avec une comparaison ordinaire, la
+    duree laisse fuiter le nombre de caracteres corrects, ce qui permet de
+    reconstituer le secret octet par octet.
+
+    Meme reserve que cote Java : un secret partage ne distingue pas les
+    appelants entre eux. C'est une solution d'attente, a remplacer par une vraie
+    identite de service quand ils se multiplieront.
+    """
+    provided = x_internal_token or ""
+    if not secrets.compare_digest(provided, settings.internal_token):
+        raise invalid_internal_token()
+
+
+def get_provider(settings: SettingsDep) -> LLMProvider:
+    """Le fournisseur actif.
+
+    Passe par l'injection de dependances plutot que par une variable globale :
+    c'est ce qui permet de le remplacer en test avec
+    `app.dependency_overrides`.
+    """
+    return build_provider(settings)
+
+
+ProviderDep = Annotated[LLMProvider, Depends(get_provider)]
+InternalAuth = Depends(require_internal_token)
