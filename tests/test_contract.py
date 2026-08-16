@@ -22,9 +22,7 @@ def test_the_request_reads_camel_case_from_java(question):
 
 def test_the_response_writes_camel_case_for_java():
     """Le retour doit etre lisible par les records Java."""
-    response = CompletionResponse(
-        text="...", input_tokens=10, output_tokens=20, model="echo-v1"
-    )
+    response = CompletionResponse(text="...", input_tokens=10, output_tokens=20, model="echo-v1")
     payload = response.model_dump(by_alias=True)
 
     assert "inputTokens" in payload
@@ -51,9 +49,7 @@ def test_unknown_fields_are_ignored():
 
     C'est ce qui permet de faire evoluer les deux cotes independamment.
     """
-    request = CompletionRequest.model_validate(
-        {"question": "bonjour", "champInconnu": "valeur"}
-    )
+    request = CompletionRequest.model_validate({"question": "bonjour", "champInconnu": "valeur"})
     assert request.question == "bonjour"
 
 
@@ -64,9 +60,7 @@ def test_the_register_alias_survives_the_rename():
     defaut — et un enfant de maternelle recevrait le registre du college, sans
     la moindre erreur visible.
     """
-    request = CompletionRequest.model_validate(
-        {"question": "bonjour", "register": "EARLY_YEARS"}
-    )
+    request = CompletionRequest.model_validate({"question": "bonjour", "register": "EARLY_YEARS"})
 
     assert request.language_register.value == "EARLY_YEARS"
 

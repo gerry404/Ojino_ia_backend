@@ -80,9 +80,7 @@ def _describe_context(context: StudyContext) -> str:
         lines.append(f"Rappel de la notion : {context.notion_summary}")
 
     if context.prerequisites:
-        lines.append(
-            "Cette notion suppose acquis : " + ", ".join(context.prerequisites) + "."
-        )
+        lines.append("Cette notion suppose acquis : " + ", ".join(context.prerequisites) + ".")
 
     if context.struggling_notions:
         # Le point le plus utile de tout le contexte : c'est ce qui permet

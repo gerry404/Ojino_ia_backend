@@ -93,9 +93,7 @@ class InMemoryVectorStore:
         results = []
         for chunk in candidates:
             dense = cosine_similarity(query_vector, self._vectors[chunk.id])
-            sparse = _lexical_score(
-                query_terms, chunk.text, document_frequency, len(candidates)
-            )
+            sparse = _lexical_score(query_terms, chunk.text, document_frequency, len(candidates))
 
             results.append(
                 SearchResult(

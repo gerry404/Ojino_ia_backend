@@ -44,6 +44,17 @@ class Settings(BaseSettings):
     # sur la variete.
     llm_temperature: float = 0.3
 
+    # --- Recherche de contexte (RAG) ----------------------------------------
+    # "hash" projette les mots par hachage : deterministe, gratuit, et suffisant
+    # pour eprouver toute la chaine. Passer a "openai" quand le contenu reel est
+    # indexe.
+    #
+    # ⚠️ Changer d'embedder oblige a tout reindexer : les vecteurs de deux
+    # modeles differents ne sont pas comparables.
+    embedding_provider: str = "hash"
+    embedding_model: str = "text-embedding-3-small"
+    embedding_dimensions: int = 128
+
     # --- Limites ------------------------------------------------------------
     # Garde-fou de saisie, pas un quota : les quotas appartiennent a
     # assistant-service et ne doivent jamais etre dupliques ici.

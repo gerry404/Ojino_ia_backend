@@ -47,9 +47,7 @@ async def test_the_level_filter_is_applied_before_the_search(store):
     embedder = HashEmbedder()
     query = await embedder.embed(["fonction"])
 
-    results = await store.search(
-        "fonction", query[0], SearchFilter(level_code="5E"), limit=10
-    )
+    results = await store.search("fonction", query[0], SearchFilter(level_code="5E"), limit=10)
 
     assert results
     assert all(result.chunk.level_code == "5E" for result in results)
@@ -61,9 +59,7 @@ async def test_an_exact_term_is_found_by_the_lexical_half(store):
     embedder = HashEmbedder()
     query = await embedder.embed(["Pythagore"])
 
-    results = await store.search(
-        "Pythagore", query[0], SearchFilter(level_code="5E"), limit=3
-    )
+    results = await store.search("Pythagore", query[0], SearchFilter(level_code="5E"), limit=3)
 
     assert results[0].chunk.notion_code == "PYTHAGORE"
     assert results[0].sparse_score > 0
@@ -93,9 +89,7 @@ async def test_a_filter_matching_nothing_returns_nothing(store):
     embedder = HashEmbedder()
     query = await embedder.embed(["fonction"])
 
-    results = await store.search(
-        "fonction", query[0], SearchFilter(level_code="INCONNU"), limit=5
-    )
+    results = await store.search("fonction", query[0], SearchFilter(level_code="INCONNU"), limit=5)
 
     assert results == []
 

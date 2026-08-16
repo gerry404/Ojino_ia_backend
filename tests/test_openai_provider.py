@@ -30,9 +30,7 @@ def _ok_response(request: httpx.Request) -> httpx.Response:
         200,
         json={
             "model": "gpt-4o-mini-2024",
-            "choices": [
-                {"message": {"content": "Une limite, c'est..."}, "finish_reason": "stop"}
-            ],
+            "choices": [{"message": {"content": "Une limite, c'est..."}, "finish_reason": "stop"}],
             "usage": {"prompt_tokens": 120, "completion_tokens": 45},
         },
     )
@@ -133,9 +131,7 @@ async def test_it_streams_the_deltas():
         'data: {"choices":[{"delta":{"content":"limite"}}]}\n'
         "data: [DONE]\n"
     )
-    provider = _provider(
-        httpx.MockTransport(lambda r: httpx.Response(200, text=body))
-    )
+    provider = _provider(httpx.MockTransport(lambda r: httpx.Response(200, text=body)))
 
     chunks = [chunk async for chunk in provider.stream(MESSAGES)]
 

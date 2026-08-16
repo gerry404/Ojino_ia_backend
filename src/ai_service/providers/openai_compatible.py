@@ -159,6 +159,6 @@ def _parse_stream_line(line: str) -> str | None:
 
         chunk = json.loads(payload)
         return chunk["choices"][0]["delta"].get("content") or None
-    except (ValueError, KeyError, IndexError):
+    except ValueError, KeyError, IndexError:
         # Une ligne malformee au milieu d'un flux ne doit pas tout interrompre.
         return None

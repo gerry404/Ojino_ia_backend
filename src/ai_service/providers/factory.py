@@ -39,9 +39,7 @@ def build_provider(settings: Settings, client: httpx.AsyncClient | None = None) 
             if not settings.llm_api_key:
                 raise missing_api_key(settings.llm_provider)
             if client is None:
-                raise RuntimeError(
-                    "le client HTTP partage est obligatoire pour ce fournisseur"
-                )
+                raise RuntimeError("le client HTTP partage est obligatoire pour ce fournisseur")
 
             return OpenAICompatibleProvider(
                 api_key=settings.llm_api_key,

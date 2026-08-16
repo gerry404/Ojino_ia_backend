@@ -16,6 +16,7 @@ from fastapi import FastAPI
 from ai_service.api.v1 import completion
 from ai_service.config import get_settings
 from ai_service.errors import ApiError, handle_api_error
+from ai_service.rag.factory import build_retriever
 
 logging.basicConfig(
     level=logging.INFO,
@@ -37,6 +38,10 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     app.state.http = httpx.AsyncClient(
         timeout=httpx.Timeout(settings.request_timeout_seconds, connect=5.0)
     )
+
+    # L'index vit aussi longtemps que le processus : le reconstruire par requete
+    # reviendrait a le vider a chaque question.
+    app.state.retriever = build_retriever(settings, app.state.http)
 
     logger.info(
         "%s demarre sur le port %d, fournisseur '%s'",

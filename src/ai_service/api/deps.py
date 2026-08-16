@@ -10,6 +10,7 @@ from ai_service.config import Settings, get_settings
 from ai_service.errors import invalid_internal_token
 from ai_service.providers.base import LLMProvider
 from ai_service.providers.factory import build_provider
+from ai_service.rag.retriever import Retriever
 
 SettingsDep = Annotated[Settings, Depends(get_settings)]
 
@@ -59,5 +60,16 @@ def get_provider(settings: SettingsDep, client: HttpDep) -> LLMProvider:
     return build_provider(settings, client)
 
 
+def get_retriever(request: Request) -> Retriever:
+    """Le chercheur d'extraits, construit une fois au demarrage.
+
+    L'index vit dans l'etat de l'application : le reconstruire par requete
+    reviendrait a le vider a chaque question.
+    """
+    retriever: Retriever = request.app.state.retriever
+    return retriever
+
+
 ProviderDep = Annotated[LLMProvider, Depends(get_provider)]
+RetrieverDep = Annotated[Retriever, Depends(get_retriever)]
 InternalAuth = Depends(require_internal_token)

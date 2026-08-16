@@ -101,9 +101,7 @@ def test_metadata_is_propagated_to_every_chunk():
 
 
 def test_positions_are_ordered():
-    base = Chunk(
-        id="doc", text="", system_code="CM-FR", level_code="TLE", cycle="HIGH_SCHOOL"
-    )
+    base = Chunk(id="doc", text="", system_code="CM-FR", level_code="TLE", cycle="HIGH_SCHOOL")
 
     chunks = chunk_document("Contenu. " * 300, base=base, chunk_tokens=50)
 

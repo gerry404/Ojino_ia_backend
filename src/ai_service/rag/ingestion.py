@@ -92,9 +92,7 @@ class ContentIngestor:
         if summary:
             # Le resume est court et se suffit : le decouper le priverait de son
             # unite.
-            chunks.append(
-                Chunk(**{**base.__dict__, "id": f"{base.id}:summary", "text": summary})
-            )
+            chunks.append(Chunk(**{**base.__dict__, "id": f"{base.id}:summary", "text": summary}))
 
         resources = await self._get(
             f"/api/v1/curriculum/systems/{system_code}/notions/{notion['code']}/resources"

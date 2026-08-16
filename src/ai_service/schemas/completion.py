@@ -107,9 +107,7 @@ class CompletionRequest(OjinoModel):
 
     history: list[Turn] = Field(default_factory=list)
     question: str = Field(min_length=1)
-    language_register: LanguageRegister = Field(
-        default=LanguageRegister.COLLEGE, alias="register"
-    )
+    language_register: LanguageRegister = Field(default=LanguageRegister.COLLEGE, alias="register")
     context: StudyContext = Field(default_factory=StudyContext)
 
 

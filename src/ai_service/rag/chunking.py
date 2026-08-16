@@ -104,9 +104,7 @@ def _split_recursive(text: str, max_chars: int, separators: list[str]) -> list[s
     return pieces
 
 
-def _merge_with_overlap(
-    pieces: list[str], max_chars: int, overlap_chars: int
-) -> list[str]:
+def _merge_with_overlap(pieces: list[str], max_chars: int, overlap_chars: int) -> list[str]:
     """Regroupe les morceaux jusqu'a la taille visee, avec recouvrement.
 
     Le decoupage recursif produit souvent des morceaux bien plus petits que la
