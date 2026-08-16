@@ -56,6 +56,23 @@ class LanguageRegister(StrEnum):
             LanguageRegister.UNIVERSITY: 2000,
         }[self]
 
+    @classmethod
+    def for_cycle(cls, cycle: str | None) -> LanguageRegister:
+        """Le registre correspondant a un cycle scolaire.
+
+        Cote eleve, `assistant-service` envoie deja le registre. Cette
+        correspondance sert aux routes d'auteur, ou l'on ne dispose que du cycle
+        du contexte.
+
+        Un cycle inconnu retombe sur COLLEGE plutot que d'echouer : mieux vaut un
+        registre approximatif qu'un outil qui refuse de fonctionner parce qu'un
+        code a change cote referentiel.
+        """
+        try:
+            return cls(cycle)
+        except ValueError:
+            return cls.COLLEGE
+
 
 class Turn(OjinoModel):
     """Un tour de conversation deja tronque a la fenetre utile."""

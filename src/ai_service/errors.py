@@ -60,6 +60,20 @@ def engine_failed(retryable: bool) -> ApiError:
     )
 
 
+def generation_unusable() -> ApiError:
+    """Le modele a repondu, mais rien d'exploitable n'en est sorti.
+
+    Distinct de `engine_failed` a dessein : le moteur a fonctionne, c'est la
+    sortie qui ne tient pas. L'un se reessaie tel quel, l'autre demande de
+    revoir la consigne ou le support fourni.
+    """
+    return ApiError(
+        422,
+        "generation_unusable",
+        "Aucun exercice exploitable n'a pu etre produit.",
+    )
+
+
 async def handle_api_error(request: Request, exc: Exception) -> JSONResponse:
     """Traduit une ApiError en reponse HTTP."""
     assert isinstance(exc, ApiError)
