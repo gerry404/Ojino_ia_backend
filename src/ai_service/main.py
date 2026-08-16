@@ -13,7 +13,7 @@ from contextlib import asynccontextmanager
 import httpx
 from fastapi import FastAPI
 
-from ai_service.api.v1 import completion, generation
+from ai_service.api.v1 import completion, correction, generation
 from ai_service.config import get_settings
 from ai_service.errors import ApiError, handle_api_error
 from ai_service.rag.factory import build_retriever
@@ -69,6 +69,7 @@ app = FastAPI(
 app.add_exception_handler(ApiError, handle_api_error)
 app.include_router(completion.router)
 app.include_router(generation.router)
+app.include_router(correction.router)
 
 
 @app.get("/health", tags=["ops"])

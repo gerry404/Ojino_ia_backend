@@ -74,6 +74,20 @@ def generation_unusable() -> ApiError:
     )
 
 
+def correction_unusable() -> ApiError:
+    """La correction rendue n'est pas exploitable.
+
+    Rien a sauver ici, contrairement a la generation : une correction a moitie
+    lisible ne se rattrape pas, et rendre un diagnostic invente a un eleve serait
+    pire que rendre une erreur.
+    """
+    return ApiError(
+        422,
+        "correction_unusable",
+        "La correction n'a pas pu etre etablie.",
+    )
+
+
 async def handle_api_error(request: Request, exc: Exception) -> JSONResponse:
     """Traduit une ApiError en reponse HTTP."""
     assert isinstance(exc, ApiError)
