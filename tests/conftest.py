@@ -28,8 +28,16 @@ def _clear_settings_cache():
 
 
 @pytest.fixture
-def client() -> TestClient:
-    return TestClient(app)
+def client():
+    """Client de test avec le cycle de vie reellement execute.
+
+    Le gestionnaire de contexte est obligatoire : sans lui, `TestClient`
+    n'appelle pas `lifespan`, et `app.state.http` n'existe jamais. Les tests
+    echouent alors sur un AttributeError qui n'a rien a voir avec ce qu'ils
+    verifient.
+    """
+    with TestClient(app) as test_client:
+        yield test_client
 
 
 @pytest.fixture

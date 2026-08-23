@@ -43,6 +43,17 @@ def register_prompt(register: LanguageRegister) -> str:
     return _read(REGISTER_FILES[register])
 
 
+def task_prompt(filename: str) -> str:
+    """Une consigne propre a une tache — generer, corriger.
+
+    Elle s'ajoute a la consigne de base au lieu de la remplacer : les regles
+    generales (ne pas donner la reponse d'un devoir, rester dans le programme)
+    valent pour toutes les taches, et les dupliquer dans chaque fichier
+    garantirait qu'elles divergent.
+    """
+    return _read(filename)
+
+
 def build_system_prompt(register: LanguageRegister, context: StudyContext) -> str:
     """Assemble la consigne complete envoyee au modele.
 
@@ -80,9 +91,7 @@ def _describe_context(context: StudyContext) -> str:
         lines.append(f"Rappel de la notion : {context.notion_summary}")
 
     if context.prerequisites:
-        lines.append(
-            "Cette notion suppose acquis : " + ", ".join(context.prerequisites) + "."
-        )
+        lines.append("Cette notion suppose acquis : " + ", ".join(context.prerequisites) + ".")
 
     if context.struggling_notions:
         # Le point le plus utile de tout le contexte : c'est ce qui permet

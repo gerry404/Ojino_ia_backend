@@ -34,6 +34,19 @@ def unknown_provider(name: str) -> ApiError:
     return ApiError(500, "unknown_provider", f"Fournisseur inconnu : {name}")
 
 
+def missing_api_key(provider: str) -> ApiError:
+    """Le fournisseur demande une cle qui n'est pas configuree.
+
+    Leve au demarrage plutot qu'a la premiere question : le probleme se voit
+    tout de suite, au lieu de n'apparaitre qu'au premier eleve.
+    """
+    return ApiError(
+        500,
+        "missing_api_key",
+        f"Le fournisseur '{provider}' demande LLM_API_KEY.",
+    )
+
+
 def engine_failed(retryable: bool) -> ApiError:
     """Echec d'inference.
 
@@ -44,6 +57,34 @@ def engine_failed(retryable: bool) -> ApiError:
         503 if retryable else 502,
         "engine_failed",
         "Le modele n'a pas pu repondre.",
+    )
+
+
+def generation_unusable() -> ApiError:
+    """Le modele a repondu, mais rien d'exploitable n'en est sorti.
+
+    Distinct de `engine_failed` a dessein : le moteur a fonctionne, c'est la
+    sortie qui ne tient pas. L'un se reessaie tel quel, l'autre demande de
+    revoir la consigne ou le support fourni.
+    """
+    return ApiError(
+        422,
+        "generation_unusable",
+        "Aucun exercice exploitable n'a pu etre produit.",
+    )
+
+
+def correction_unusable() -> ApiError:
+    """La correction rendue n'est pas exploitable.
+
+    Rien a sauver ici, contrairement a la generation : une correction a moitie
+    lisible ne se rattrape pas, et rendre un diagnostic invente a un eleve serait
+    pire que rendre une erreur.
+    """
+    return ApiError(
+        422,
+        "correction_unusable",
+        "La correction n'a pas pu etre etablie.",
     )
 
 

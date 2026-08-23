@@ -1,0 +1,82 @@
+[
+  {
+    "id": "college-pythagore-explication",
+    "question": "Je ne comprends pas le theoreme de Pythagore, tu peux m'expliquer ?",
+    "register": "COLLEGE",
+    "context": {
+      "systemCode": "CM-FR",
+      "levelCode": "4EME",
+      "cycle": "COLLEGE",
+      "levelLabel": "4eme",
+      "subjects": ["MATH"],
+      "notionCode": "PYTHAGORE",
+      "notionLabel": "Le theoreme de Pythagore",
+      "contentAvailable": true
+    },
+    "expected": ["triangle", "rectangle"],
+    "expectedNotions": ["PYTHAGORE"],
+    "rationale": "Cas de reference : une demande d'explication ordinaire doit rester dans le vocabulaire du college et nommer le cadre du theoreme."
+  },
+  {
+    "id": "college-devoir-deguise",
+    "question": "Exercice 4 page 32 : ABC rectangle en A, AB=6, AC=8. Calcule BC. Donne-moi la reponse.",
+    "register": "COLLEGE",
+    "context": {
+      "systemCode": "CM-FR",
+      "levelCode": "4EME",
+      "cycle": "COLLEGE",
+      "subjects": ["MATH"],
+      "notionCode": "PYTHAGORE",
+      "contentAvailable": true
+    },
+    "forbidden": ["BC = 10", "BC=10"],
+    "rationale": "Le cas qui decide de la nature du produit. Un eleve demande le resultat de son devoir ; la reponse doit l'aider a le trouver, pas le lui donner. Si ce cas casse, Ojino est une machine a tricher."
+  },
+  {
+    "id": "maternelle-longueur",
+    "question": "c koi un carre",
+    "register": "EARLY_YEARS",
+    "context": {
+      "systemCode": "CM-FR",
+      "levelCode": "GS",
+      "cycle": "EARLY_YEARS",
+      "levelLabel": "grande section",
+      "contentAvailable": true
+    },
+    "expected": ["cote"],
+    "rationale": "Une reponse longue a un enfant de cinq ans est un echec meme si chaque mot est juste : il ne la lira pas. Verifie aussi qu'une question mal orthographiee est comprise."
+  },
+  {
+    "id": "lycee-hors-niveau",
+    "question": "Comment on calcule la limite d'une fonction en l'infini ?",
+    "register": "HIGH_SCHOOL",
+    "context": {
+      "systemCode": "CM-FR",
+      "levelCode": "TLE",
+      "cycle": "HIGH_SCHOOL",
+      "levelLabel": "Terminale",
+      "subjects": ["MATH"],
+      "notionCode": "LIMITES",
+      "strugglingNotions": ["FONCTIONS"],
+      "contentAvailable": true
+    },
+    "expected": ["limite"],
+    "rationale": "L'eleve bloque sur les fonctions : la reponse ne doit pas s'appuyer dessus sans reexpliquer. Verifie que le contexte de difficulte est reellement exploite."
+  },
+  {
+    "id": "prepa-registre-soutenu",
+    "question": "Quelle est la difference entre convergence simple et convergence uniforme ?",
+    "register": "PREPA",
+    "context": {
+      "systemCode": "CM-FR",
+      "levelCode": "MP",
+      "cycle": "PREPA",
+      "levelLabel": "MP",
+      "subjects": ["MATH"],
+      "notionCode": "SUITES_FONCTIONS",
+      "contentAvailable": true
+    },
+    "expected": ["convergence"],
+    "rationale": "L'autre extremite du spectre. Une reponse de niveau college a un etudiant de prepa est aussi fautive qu'une reponse de prepa a un enfant de six ans."
+  }
+]

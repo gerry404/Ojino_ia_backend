@@ -13,9 +13,10 @@ from contextlib import asynccontextmanager
 import httpx
 from fastapi import FastAPI
 
-from ai_service.api.v1 import completion
+from ai_service.api.v1 import completion, correction, generation, index
 from ai_service.config import get_settings
 from ai_service.errors import ApiError, handle_api_error
+from ai_service.rag.factory import build_retriever
 
 logging.basicConfig(
     level=logging.INFO,
@@ -38,6 +39,10 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         timeout=httpx.Timeout(settings.request_timeout_seconds, connect=5.0)
     )
 
+    # L'index vit aussi longtemps que le processus : le reconstruire par requete
+    # reviendrait a le vider a chaque question.
+    app.state.retriever = build_retriever(settings, app.state.http)
+
     logger.info(
         "%s demarre sur le port %d, fournisseur '%s'",
         settings.service_name,
@@ -52,7 +57,7 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
 
 app = FastAPI(
-    title="Ojino — service d'inference",
+    title="Ojino - service d'inference",
     description=(
         "Appele uniquement par assistant-service. "
         "Ne porte aucune regle metier : ni quota, ni conversation."
@@ -63,6 +68,9 @@ app = FastAPI(
 
 app.add_exception_handler(ApiError, handle_api_error)
 app.include_router(completion.router)
+app.include_router(generation.router)
+app.include_router(correction.router)
+app.include_router(index.router)
 
 
 @app.get("/health", tags=["ops"])

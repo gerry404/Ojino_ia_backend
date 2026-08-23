@@ -36,6 +36,24 @@ class Settings(BaseSettings):
     llm_provider: str = "echo"
     llm_api_key: str | None = None
     llm_model: str = "gpt-4o-mini"
+    # Toute API « chat completions » convient : OpenAI, Mistral, Groq, ou un
+    # modele auto-heberge derriere vLLM. Changer de fournisseur devient une
+    # variable d'environnement.
+    llm_base_url: str = "https://api.openai.com/v1"
+    # Basse par defaut : on explique un programme scolaire, la justesse prime
+    # sur la variete.
+    llm_temperature: float = 0.3
+
+    # --- Recherche de contexte (RAG) ----------------------------------------
+    # "hash" projette les mots par hachage : deterministe, gratuit, et suffisant
+    # pour eprouver toute la chaine. Passer a "openai" quand le contenu reel est
+    # indexe.
+    #
+    # ⚠️ Changer d'embedder oblige a tout reindexer : les vecteurs de deux
+    # modeles differents ne sont pas comparables.
+    embedding_provider: str = "hash"
+    embedding_model: str = "text-embedding-3-small"
+    embedding_dimensions: int = 128
 
     # --- Limites ------------------------------------------------------------
     # Garde-fou de saisie, pas un quota : les quotas appartiennent a
