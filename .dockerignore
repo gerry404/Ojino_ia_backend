@@ -1,0 +1,19 @@
+# Ce qui n'a rien a faire dans le contexte de build.
+.git/
+.gitignore
+.idea/
+.vscode/
+.venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+/tests/
+/test/
+/eval/
+Dockerfile
+.dockerignore
+.env
+formation-ai-service.md
